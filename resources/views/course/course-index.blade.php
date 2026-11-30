@@ -16,7 +16,7 @@
                 <form action="{{ route('course.store') }}" method="POST">
                     @csrf
                     <x-adminlte-card title="Criar cursos" theme="primary" icon="fas fa-book-open">
-                        <x-adminlte-input minlength='3' maxlength='20' type="text" name="nome"
+                        <x-adminlte-input minlength='3' maxlength='40' type="text" name="nome"
                             label="Informe o nome do curso:" placeholder="Informe o nome do curso aqui..." required>
                             <x-slot name="prependSlot">
                                 <div class="input-group-text">

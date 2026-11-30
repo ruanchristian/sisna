@@ -24,7 +24,7 @@ class CourseRequest extends FormRequest
      */
     public function rules(): array {
         return [
-            'nome' => 'required|string|max:20|min:3|unique:courses',
+            'nome' => 'required|string|max:40|min:3|unique:courses',
             'cor_curso' => ['required', 'unique:courses']
         ];
     }
