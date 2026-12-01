@@ -63,26 +63,37 @@
         .hl { background: #ff0; padding: 0 2px; font-weight: bold; }
 
         @media print {
-            body { background: #fff; font-size: 9.5px; }
+            body { background: #fff; font-size: 10.5px; }
             .toolbar { display: none; }
             html, body { width: 100%; }
-            .page { margin: 0; padding: 3mm 5mm; width: 100%; max-width: 198mm; min-height: 285mm; box-shadow: none; page-break-after: avoid; }
-            table.ficha td { padding: 1.5px 3px; }
-            .header, .recibo-header { font-size: 9px; line-height: 1.15; }
-            .header b { font-size: 9.5px; }
-            .logo img { width: 58px; height: 58px; }
-            h3 { font-size: 9.5px; margin: 4px 0 2px; }
-            .line { line-height: 1.15; margin: 1px 0; }
-            .fill { min-height: 11px; }
-            .termo { line-height: 1.25; }
-            .sign { margin-top: 7px; font-size: 9px; }
-            table.docs td { padding: 0; }
-            .recibo-sep { margin: 5px 0 3px; }
-            .recibo-dados { font-size: 9px; line-height: 1.2; margin-bottom: 2px; }
-            .recibo-info { font-size: 8.5px; line-height: 1.12; }
-            .recibo-info p { margin: 1px 0; }
-            .recibo-info ul { margin: 1px 0 2px; }
-            .recibo-info li { margin: 0; }
+            .page {
+                margin: 0;
+                padding: 4mm 6mm;
+                width: 100%;
+                max-width: 198mm;
+                min-height: 285mm;
+                height: 285mm;
+                box-shadow: none;
+                page-break-after: avoid;
+                overflow: hidden;
+            }
+            table.ficha td { padding: 2.5px 4px; }
+            td.label { font-size: 10px; }
+            .header, .recibo-header { font-size: 10px; line-height: 1.25; }
+            .header b { font-size: 10.5px; }
+            .logo img { width: 64px; height: 64px; }
+            h3 { font-size: 10.5px; margin: 7px 0 3px; }
+            .line { line-height: 1.35; margin: 2px 0; }
+            .fill { min-height: 13px; }
+            .termo { line-height: 1.45; }
+            .sign { margin-top: 10px; font-size: 9.5px; }
+            table.docs td { padding: 1.5px 0; }
+            .recibo-sep { margin: 8px 0 5px; }
+            .recibo-dados { font-size: 10px; line-height: 1.35; margin-bottom: 4px; }
+            .recibo-info { font-size: 9.5px; line-height: 1.28; }
+            .recibo-info p { margin: 2px 0; }
+            .recibo-info ul { margin: 2px 0 3px; }
+            .recibo-info li { margin: 1px 0; }
         }
     </style>
 </head>
@@ -151,12 +162,12 @@
 
         <h3>TERMO DE CIÊNCIA</h3>
         <div class="termo">
-            Eu, <span class="fill">{{ $student->responsavel_nome }}</span>
+            Eu, <span class="fill">{{ mb_strtoupper($student->responsavel_nome) }}</span>
             (<b>{{ $student->responsavel_parentesco }}</b>), responsável pelo(a) aluno(a) acima citado, estou ciente das
             normas do edital de adesão da EEEP DR. JOSÉ ALVES DA SILVEIRA e declaro que fiz a escolha do Curso Técnico de
             Nível Médio de acordo com a opção do(a) aluno(a).
         </div>
-        <div style="text-align: right; margin-top: 4px;">Quixeramobim, {{ $dataInscricao }}.</div>
+        <div style="text-align: right; margin-top: 4px;">Quixeramobim, {{ $dataInscricao }}.</div><br>
         <div class="sign">Assinatura do(a) responsável pelo aluno</div>
 
         <h3>ENTREGA DE DOCUMENTOS E OBSERVAÇÕES</h3>
@@ -186,21 +197,22 @@
                 (<span class="chk">{!! $box(str_ends_with($origem, 'AMPLA')) !!}</span>)</div>
             <div class="line"><span class="k">Bairro de Território da Escola:</span>
                 (<span class="chk">{!! $box(str_ends_with($origem, 'PROX-EEEP')) !!}</span>) Qual:
-                <span class="fill">{{ str_ends_with($origem, 'PROX-EEEP') ? $student->bairro : '' }}</span></div>
+                <span class="fill">{{ str_ends_with($origem, 'PROX-EEEP') ? mb_strtoupper($student->bairro) : '' }}</span></div>
             <div class="line"><span class="k">Necessidades Especiais:</span>
                 (<span class="chk">{!! $box($origem === 'PCD') !!}</span>)</div>
             <div class="line"><span class="k">Escola Pública:</span>
                 (<span class="chk">{!! $box($publica) !!}</span>)
                 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">Escola Particular:</span>
                 (<span class="chk">{!! $box(!$publica) !!}</span>)</div>
-        </div>
+        </div><br><br>
 
         <div class="sign">
             <b>({{ optional($student->inscritoPor)->name }})</b><br>
-            Ass. do funcionário responsável pela inscrição
+            Assinatura do(a) do funcionário responsável pela inscrição
         </div>
-
+        <br>
         <hr class="recibo-sep">
+        <br>
 
         <div class="recibo-header">
             <b>EEEP DR. JOSÉ ALVES DA SILVEIRA – Fone/Fax: (88) 3441-3170</b><br>
@@ -239,11 +251,11 @@
                 <li>f) Cartão de vacinação do (a) aluno (a) com até 18 anos de idade.</li>
             </ul>
             <p><b>OBS:</b> Encerrada a matrícula dos classificados, havendo desistência os classificáveis serão contactados por telefone.</p>
-        </div>
+        </div><br><br>
 
         <div class="sign">
             <b>({{ optional($student->inscritoPor)->name }})</b><br>
-            Ass. do Funcionário Responsável pela inscrição
+            Assinatura do(a) do funcionário responsável pela inscrição
         </div>
     </div>
 </body>
