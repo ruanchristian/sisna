@@ -17,6 +17,14 @@ class VacancyAllocator {
         'PUBLICA-PROX-EEEP',
     ];
 
+    private const DEFAULT_ALLOCATION_ORDER = [
+        'PCD',
+        'PUBLICA-PROX-EEEP',
+        'PRIVATE-PROX-EEEP',
+        'PUBLICA-AMPLA',
+        'PRIVATE-AMPLA',
+    ];
+
     public function __construct(private RedistributionGraph $graph) {}
 
     /**
@@ -31,10 +39,15 @@ class VacancyAllocator {
         $aprov = $ranked->take(0); // coleção vazia do mesmo tipo
         $sobra = [];
 
-        foreach ($vagas as $origem => $qtd) {
-            $selected = $ranked->where('origem', $origem)->take(max(0, (int) $qtd));
+        $orderedOrigins = $this->allocationOrder($vagas);
+
+        foreach ($orderedOrigins as $origem) {
+            $qtd = (int) ($vagas[$origem] ?? 0);
+            $selected = $this->poolForCategory($ranked, $origem)
+                ->diff($aprov)
+                ->take(max(0, $qtd));
             $aprov = $aprov->merge($selected);
-            $sobra[$origem] = (int) $qtd - $selected->count();
+            $sobra[$origem] = $qtd - $selected->count();
         }
 
         foreach ($sobra as $origem => $k) {
@@ -56,5 +69,39 @@ class VacancyAllocator {
         }
 
         return $aprov;
+    }
+
+    /** @param array<string,int> $vagas */
+    private function allocationOrder(array $vagas): array {
+        $keys = array_keys($vagas);
+
+        $known = array_values(array_filter(
+            self::DEFAULT_ALLOCATION_ORDER,
+            fn ($cat) => in_array($cat, $keys, true)
+        ));
+
+        $remaining = array_values(array_filter(
+            $keys,
+            fn ($cat) => !in_array($cat, self::DEFAULT_ALLOCATION_ORDER, true)
+        ));
+
+        return array_merge($known, $remaining);
+    }
+
+    private function poolForCategory(Collection $ranked, string $origem): Collection {
+        return match ($origem) {
+            // PCD e cota regional não selecionados continuam concorrendo na ampla
+            'PUBLICA-AMPLA' => $ranked->filter(fn ($c) => in_array((string) $c->origem, [
+                'PUBLICA-AMPLA',
+                'PUBLICA-PROX-EEEP',
+                'PCD',
+            ], true)),
+            'PRIVATE-AMPLA' => $ranked->filter(fn ($c) => in_array((string) $c->origem, [
+                'PRIVATE-AMPLA',
+                'PRIVATE-PROX-EEEP',
+                'PCD',
+            ], true)),
+            default => $ranked->where('origem', $origem),
+        };
     }
 }

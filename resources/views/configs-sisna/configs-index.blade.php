@@ -84,6 +84,11 @@
                     Se as vagas <b>PCD</b> não forem preenchidas, elas poderão ser redistribuídas para a
                     <b>rede pública pela classificação geral da rede pública</b>.
                 </p>
+                <p class="small mb-3">
+                    <i class="fas fa-info-circle text-primary"></i>
+                    Estudantes <b>PCD</b> e da <b>cota regional</b> que não forem selecionados nas vagas reservadas
+                    continuam concorrendo na <b>ampla concorrência</b>, conforme pontuação.
+                </p>
                 <div class="row">
                     <div class="col-lg-6" id="redis-editor"></div>
                     <div class="col-lg-6 d-flex flex-column">
