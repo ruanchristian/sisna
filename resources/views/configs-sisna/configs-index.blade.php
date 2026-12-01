@@ -79,6 +79,11 @@
                     candidatos suficientes. <b>Classificação geral (classificáveis)</b> significa qualquer candidato ainda não aprovado,
                     pela ordem de classificação do curso.
                 </p>
+                <p class="small mb-3">
+                    <i class="fas fa-info-circle text-primary"></i>
+                    Se as vagas <b>PCD</b> não forem preenchidas, elas poderão ser redistribuídas para a
+                    <b>rede pública pela classificação geral da rede pública</b>.
+                </p>
                 <div class="row">
                     <div class="col-lg-6" id="redis-editor"></div>
                     <div class="col-lg-6 d-flex flex-column">

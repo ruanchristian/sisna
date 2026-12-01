@@ -2,6 +2,7 @@
 $(() => {
     const cfg = window.REDISTRIBUICAO;
     const GERAL = cfg.geral;
+    const DESTINATIONS = Array.isArray(cfg.destinations) ? cfg.destinations : [...cfg.categories, GERAL];
     const label = (c) => cfg.labels[c] ?? c;
     const hidden = document.getElementById('redistribuicao');
     const editor = document.getElementById('redis-editor');
@@ -16,7 +17,7 @@ $(() => {
     }
     cfg.categories.forEach((c) => { edges[c] = Array.isArray(edges[c]) ? edges[c] : []; });
 
-    const destOptions = (origem) => [...cfg.categories.filter((c) => c !== origem), GERAL];
+    const destOptions = (origem) => DESTINATIONS.filter((d) => d !== origem);
 
     function errorsOf(origem) {
         const list = edges[origem];
@@ -148,7 +149,12 @@ $(() => {
 
     // ---- Diagrama (Mermaid) ----
     mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { curve: 'basis', htmlLabels: true } });
-    const nodeId = (c) => (c === GERAL ? 'GERAL' : 'N' + cfg.categories.indexOf(c));
+    const nodeId = (c) => {
+        if (c === GERAL) return 'GERAL';
+        const idx = cfg.categories.indexOf(c);
+        if (idx >= 0) return 'N' + idx;
+        return 'D_' + String(c).replace(/[^a-zA-Z0-9_]/g, '_');
+    };
     let renderSeq = 0;
 
     async function renderDiagram() {
@@ -159,6 +165,11 @@ $(() => {
             const sub = n !== null ? `<br/><small>${vagasTxt(n)}</small>` : '';
             lines.push(`  ${nodeId(c)}["<b>${label(c)}</b>${sub}"]`);
         });
+        DESTINATIONS
+            .filter((d) => d !== GERAL && !cfg.categories.includes(d))
+            .forEach((d) => {
+                lines.push(`  ${nodeId(d)}["<b>${label(d)}</b><br/><small>qualquer candidato não aprovado da rede pública</small>"]`);
+            });
         lines.push(`  ${nodeId(GERAL)}(["<b>${label(GERAL)}</b><br/><small>qualquer candidato não aprovado</small>"])`);
 
         const linkStyles = [];

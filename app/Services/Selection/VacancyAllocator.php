@@ -12,6 +12,11 @@ use Illuminate\Support\Collection;
  */
 class VacancyAllocator {
 
+    private const PUBLIC_ORIGINS = [
+        'PUBLICA-AMPLA',
+        'PUBLICA-PROX-EEEP',
+    ];
+
     public function __construct(private RedistributionGraph $graph) {}
 
     /**
@@ -36,9 +41,13 @@ class VacancyAllocator {
             foreach ($this->graph->destinations($origem) as $destino) {
                 if ($k <= 0) break;
 
-                $pool = $destino === RedistributionGraph::GERAL
-                    ? $ranked
-                    : $ranked->where('origem', $destino);
+                $pool = match ($destino) {
+                    RedistributionGraph::GERAL => $ranked,
+                    RedistributionGraph::PUBLICA_GERAL => $ranked->filter(
+                        fn ($candidato) => in_array((string) $candidato->origem, self::PUBLIC_ORIGINS, true)
+                    ),
+                    default => $ranked->where('origem', $destino),
+                };
 
                 $extra = $pool->diff($aprov)->take($k);
                 $aprov = $aprov->merge($extra);

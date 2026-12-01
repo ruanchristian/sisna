@@ -17,6 +17,7 @@ namespace App\Services\Selection;
 class RedistributionGraph {
 
     public const GERAL = '*';
+    public const PUBLICA_GERAL = 'PUBLICA-GERAL';
 
     public const CATEGORIES = [
         'PCD',
@@ -32,12 +33,19 @@ class RedistributionGraph {
         'PRIVATE-AMPLA' => 'Particular Ampla',
         'PUBLICA-PROX-EEEP' => 'Pública Próximo',
         'PRIVATE-PROX-EEEP' => 'Particular Próximo',
+        self::PUBLICA_GERAL => 'Rede pública (classificação geral)',
         self::GERAL => 'Classificação geral',
+    ];
+
+    public const DESTINATIONS = [
+        ...self::CATEGORIES,
+        self::PUBLICA_GERAL,
+        self::GERAL,
     ];
 
     /** Regra usada até hoje (antes de ser configurável). */
     public const DEFAULT_EDGES = [
-        'PCD' => ['PUBLICA-PROX-EEEP', 'PUBLICA-AMPLA'],
+        'PCD' => [self::PUBLICA_GERAL],
         'PUBLICA-AMPLA' => [self::GERAL],
         'PRIVATE-AMPLA' => [self::GERAL],
         'PUBLICA-PROX-EEEP' => [self::GERAL],
@@ -93,7 +101,7 @@ class RedistributionGraph {
      */
     public function errors(): array {
         $errors = [];
-        $validDest = [...self::CATEGORIES, self::GERAL];
+        $validDest = self::DESTINATIONS;
 
         foreach ($this->edges as $origem => $destinos) {
             if (!in_array($origem, self::CATEGORIES, true)) {

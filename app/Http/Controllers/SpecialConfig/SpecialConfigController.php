@@ -19,6 +19,7 @@ class SpecialConfigController extends Controller {
             'edges' => $grafo->toArray(),
             'default' => RedistributionGraph::DEFAULT_EDGES,
             'categories' => RedistributionGraph::CATEGORIES,
+            'destinations' => RedistributionGraph::DESTINATIONS,
             'labels' => RedistributionGraph::LABELS,
             'geral' => RedistributionGraph::GERAL,
         ];
