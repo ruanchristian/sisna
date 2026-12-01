@@ -5,7 +5,6 @@
     $origem = (string) $student->origem;
     $publica = $student->isEscolaPublica();
     $dataInscricao = optional($student->created_at)->format('d/m/Y') ?? now()->format('d/m/Y');
-    $vias = ['1ª VIA — ESCOLA', '2ª VIA — RESPONSÁVEL'];
 @endphp
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -14,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ficha de inscrição nº {{ $student->numero_inscricao }} - {{ $student->nome }}</title>
     <style>
-        @page { size: A4; margin: 10mm; }
+        @page { size: A4; margin: 6mm; }
         *, *::before, *::after { box-sizing: border-box; }
         body { margin: 0; background: #e9ecef; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000; }
 
@@ -22,11 +21,9 @@
                    justify-content: center; padding: 10px; background: #343a40; color: #fff; }
         .toolbar button { background: #3c6cac; color: #fff; border: 0; border-radius: 4px; padding: 8px 18px;
                           font-size: 14px; cursor: pointer; }
-        .toolbar label { font-size: 14px; cursor: pointer; }
 
         .page { width: 210mm; min-height: 297mm; margin: 16px auto; padding: 10mm 12mm; background: #fff;
                 box-shadow: 0 2px 8px rgba(0,0,0,.2); position: relative; }
-        .via { position: absolute; top: 4mm; right: 12mm; font-size: 10px; font-weight: bold; letter-spacing: .5px; }
 
         /* table-layout: fixed impede que textos longos alarguem a tabela além da folha */
         table.ficha { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -66,28 +63,35 @@
         .hl { background: #ff0; padding: 0 2px; font-weight: bold; }
 
         @media print {
-            body { background: #fff; }
+            body { background: #fff; font-size: 9.5px; }
             .toolbar { display: none; }
             html, body { width: 100%; }
-            .page { margin: 0; padding: 0; width: 100%; max-width: 190mm; min-height: auto; box-shadow: none;
-                    page-break-after: always; }
-            .page:last-of-type { page-break-after: auto; }
-            .via { top: -5mm; right: 0; }
-            body:not(.duas-vias) .page.via-2 { display: none; }
+            .page { margin: 0; padding: 3mm 5mm; width: 100%; max-width: 198mm; min-height: 285mm; box-shadow: none; page-break-after: avoid; }
+            table.ficha td { padding: 1.5px 3px; }
+            .header, .recibo-header { font-size: 9px; line-height: 1.15; }
+            .header b { font-size: 9.5px; }
+            .logo img { width: 58px; height: 58px; }
+            h3 { font-size: 9.5px; margin: 4px 0 2px; }
+            .line { line-height: 1.15; margin: 1px 0; }
+            .fill { min-height: 11px; }
+            .termo { line-height: 1.25; }
+            .sign { margin-top: 7px; font-size: 9px; }
+            table.docs td { padding: 0; }
+            .recibo-sep { margin: 5px 0 3px; }
+            .recibo-dados { font-size: 9px; line-height: 1.2; margin-bottom: 2px; }
+            .recibo-info { font-size: 8.5px; line-height: 1.12; }
+            .recibo-info p { margin: 1px 0; }
+            .recibo-info ul { margin: 1px 0 2px; }
+            .recibo-info li { margin: 0; }
         }
-        body:not(.duas-vias) .page.via-2 { display: none; }
     </style>
 </head>
-<body class="duas-vias">
+<body>
     <div class="toolbar">
         <button type="button" onclick="window.print()">🖨 Imprimir ficha</button>
-        <label><input type="checkbox" id="duas-vias" checked> Imprimir 2ª via para o responsável</label>
     </div>
 
-    @foreach ($vias as $i => $via)
-    <div class="page via-{{ $i+1 }}">
-        <div class="via">{{ $via }}</div>
-
+    <div class="page">
         <table class="ficha">
             <tr>
                 <td class="logo"><img width="70" height="70" src="{{ asset('img/eeepjas-icon.png') }}" alt="Brasão da escola"></td>
@@ -110,10 +114,10 @@
                     <div class="line">Nome do aluno: <span class="fill">{{ $student->nome }}</span></div>
                     <div class="line">Data de nascimento:
                         <span class="fill">{{ \Carbon\Carbon::parse($student->data_nascimento)->format('d/m/Y') }}</span></div>
-                    <div class="line">Endereço – Rua/Av.: <span class="fill">{{ $student->endereco }}</span></div>
+                    <div class="line">Endereço – Rua/Av.: <span class="fill">{{ mb_strtoupper($student->endereco) }}</span></div>
                     <div class="line">Nº <span class="fill sm">{{ $student->numero }}</span>
                         CEP <span class="fill sm">{{ $student->cep }}</span>
-                        Bairro <span class="fill">{{ $student->bairro }}</span></div>
+                        Bairro <span class="fill">{{ mb_strtoupper($student->bairro) }}</span></div>
                     <div class="line">Fones: <span class="fill">{{ $student->telefone_1 }}</span>
                         <span class="fill">{{ $student->telefone_2 }}</span></div>
                 </td>
@@ -205,11 +209,11 @@
 
         <div class="recibo-dados">
             <div class="line">
-                <b>NOME DO ALUNO(A):</b> <span class="fill">{{ $student->nome }}</span>
-                <b>MÉDIA:</b> <span class="fill sm">{{ $nota($student->media_final) }}</span>
+                <span>NOME DO ALUNO(A):</span> <span class="fill">{{ $student->nome }}</span>
+                <span>MÉDIA:</span> <span class="fill sm">{{ $nota($student->media_final) }}</span>
             </div>
             <div class="line">
-                <b>OPÇÃO DE CURSO</b> (<span class="fill">{{ optional($student->course)->nome }}</span>)
+                <span>OPÇÃO DE CURSO</span> (<span class="fill">{{ mb_strtoupper(optional($student->course)->nome) }}</span>)
             </div>
         </div>
 
@@ -242,11 +246,5 @@
             Ass. do Funcionário Responsável pela inscrição
         </div>
     </div>
-    @endforeach
-
-    <script>
-        const toggle = document.getElementById('duas-vias');
-        toggle.addEventListener('change', () => document.body.classList.toggle('duas-vias', toggle.checked));
-    </script>
 </body>
 </html>
