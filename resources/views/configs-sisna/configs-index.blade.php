@@ -154,7 +154,7 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
     <script>window.REDISTRIBUICAO = @json($redistribuicao);</script>
-    <script src="{{ asset('js/redistribution-graph.js') }}"></script>
+    <script src="{{ asset('js/redistribution-graph.js') }}?v={{ @filemtime(public_path('js/redistribution-graph.js')) }}"></script>
 
     @if (session()->has('message'))
         <script>

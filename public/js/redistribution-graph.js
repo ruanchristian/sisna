@@ -2,7 +2,14 @@
 $(() => {
     const cfg = window.REDISTRIBUICAO;
     const GERAL = cfg.geral;
-    const DESTINATIONS = Array.isArray(cfg.destinations) ? cfg.destinations : [...cfg.categories, GERAL];
+    const PUBLICA_GERAL = 'PUBLICA-GERAL';
+    const DESTINATIONS = Array.from(new Set([
+        ...(Array.isArray(cfg.destinations) ? cfg.destinations : []),
+        ...cfg.categories,
+        ...(cfg.labels ? Object.keys(cfg.labels) : []),
+        PUBLICA_GERAL,
+        GERAL,
+    ]));
     const label = (c) => cfg.labels[c] ?? c;
     const hidden = document.getElementById('redistribuicao');
     const editor = document.getElementById('redis-editor');
