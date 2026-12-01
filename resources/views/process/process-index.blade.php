@@ -29,7 +29,7 @@
 
                         {{-- Select para os cursos --}}
 
-                        <x-adminlte-select2 data-maximum-selection-length="4" data-placeholder="Selecione 4 cursos..."
+                        <x-adminlte-select2 data-maximum-selection-length="5" data-placeholder="Selecione até 5 cursos..."
                             id="cursos-select" name="cursos[]" label="Escolha os cursos a serem ofertados:" multiple
                             required>
                             <x-slot name="prependSlot">

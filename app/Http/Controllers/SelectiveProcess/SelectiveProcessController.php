@@ -21,8 +21,8 @@ class SelectiveProcessController extends Controller {
     }
 
     public function store(ProcessRequest $request) {
-        if (!is_countable($request->cursos) || count($request->cursos) != 4) {
-            return back()->withErrors(['cursos' => "O processo seletivo precisa oferecer no mínimo 4 cursos."]);
+        if (!is_countable($request->cursos) || count($request->cursos) > 5) {
+            return back()->withErrors(['cursos' => "O processo seletivo precisa oferecer até 5 cursos."]);
         }
         $processo = $request->all();
         $processo['cursos'] = implode('-', $request->cursos);
