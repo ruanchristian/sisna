@@ -14,9 +14,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ficha de inscrição nº {{ $student->numero_inscricao }} - {{ $student->nome }}</title>
     <style>
-        @page { size: A4; margin: 12mm; }
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #e9ecef; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #000; }
+        @page { size: A4; margin: 10mm; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: #e9ecef; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000; }
 
         .toolbar { position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center;
                    justify-content: center; padding: 10px; background: #343a40; color: #fff; }
@@ -24,45 +24,55 @@
                           font-size: 14px; cursor: pointer; }
         .toolbar label { font-size: 14px; cursor: pointer; }
 
-        .page { width: 210mm; min-height: 297mm; margin: 16px auto; padding: 12mm; background: #fff;
+        .page { width: 210mm; min-height: 297mm; margin: 16px auto; padding: 10mm 12mm; background: #fff;
                 box-shadow: 0 2px 8px rgba(0,0,0,.2); position: relative; }
         .via { position: absolute; top: 4mm; right: 12mm; font-size: 10px; font-weight: bold; letter-spacing: .5px; }
 
         /* table-layout: fixed impede que textos longos alarguem a tabela além da folha */
         table.ficha { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        table.ficha td { border: 1px solid #000; padding: 4px 6px; vertical-align: middle; overflow-wrap: anywhere; }
-        td.label { width: 23%; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 11.5px; }
-        .header { text-align: center; font-size: 11.5px; line-height: 1.35; }
-        .header b { font-size: 12.5px; }
+        table.ficha td { border: 1px solid #000; padding: 3px 6px; vertical-align: middle; overflow-wrap: anywhere; }
+        td.label { width: 23%; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 11px; }
+        .header { text-align: center; font-size: 11px; line-height: 1.3; }
+        .header b { font-size: 12px; }
         .logo { width: 23%; text-align: center; }
-        .logo img { width: 100px; height: 100px; max-width: 100%; object-fit: contain; }
+        .logo img { width: 82px; height: 82px; max-width: 100%; object-fit: contain; }
 
-        .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 3px 0; }
-        .fill { flex: 1 1 0; min-width: 0; border-bottom: 1px solid #000; min-height: 16px; padding: 0 4px;
+        .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 2px 0; }
+        .fill { flex: 1 1 0; min-width: 0; border-bottom: 1px solid #000; min-height: 15px; padding: 0 4px;
                 font-weight: bold; overflow-wrap: anywhere; }
-        .fill.sm { flex: 0 1 auto; min-width: 70px; }
-        .chk { display: inline-block; min-width: 28px; text-align: center; font-weight: bold; }
+        .fill.sm { flex: 0 1 auto; min-width: 65px; }
+        .chk { display: inline-block; min-width: 24px; text-align: center; font-weight: bold; }
 
-        h3 { text-align: center; font-size: 13px; margin: 14px 0 6px; text-decoration: underline; }
-        .termo { text-align: justify; line-height: 1.7; }
-        .termo .fill { display: inline-block; min-width: 260px; max-width: 100%; }
-        .sign { margin: 34px auto 0; width: 70%; border-top: 1px solid #000; text-align: center; padding-top: 3px; font-size: 11.5px; }
+        h3 { text-align: center; font-size: 12.5px; margin: 10px 0 4px; text-decoration: underline; }
+        .termo { text-align: justify; line-height: 1.55; }
+        .termo .fill { display: inline-block; min-width: 240px; max-width: 100%; }
+        .sign { margin: 24px auto 0; width: 70%; border-top: 1px solid #000; text-align: center; padding-top: 2px; font-size: 11px; }
 
         table.docs { width: 100%; border-collapse: collapse; }
-        table.docs td { padding: 3px 0; }
-        table.docs td.opt { width: 70px; white-space: nowrap; }
+        table.docs td { padding: 2px 0; }
+        table.docs td.opt { width: 68px; white-space: nowrap; }
 
-        .obs .line { margin: 5px 0; }
+        .obs .line { margin: 3px 0; }
         .obs .k { font-weight: bold; }
+
+        /* Recibo de entrega de documentos */
+        .recibo-sep { border: 0; border-top: 1px dashed #000; margin: 14px 0 10px; }
+        .recibo-header { text-align: center; font-size: 11.5px; line-height: 1.35; margin-bottom: 6px; }
+        .recibo-dados { font-size: 11.5px; line-height: 1.5; margin-bottom: 6px; }
+        .recibo-info { font-size: 11px; line-height: 1.38; }
+        .recibo-info p { margin: 3px 0; }
+        .recibo-info ul { margin: 2px 0 4px; padding-left: 18px; }
+        .recibo-info li { margin: 1px 0; }
+        .hl { background: #ff0; padding: 0 2px; font-weight: bold; }
 
         @media print {
             body { background: #fff; }
             .toolbar { display: none; }
             html, body { width: 100%; }
-            .page { margin: 0; padding: 0; width: 100%; max-width: 186mm; min-height: auto; box-shadow: none;
+            .page { margin: 0; padding: 0; width: 100%; max-width: 190mm; min-height: auto; box-shadow: none;
                     page-break-after: always; }
             .page:last-of-type { page-break-after: auto; }
-            .via { top: -6mm; right: 0; }
+            .via { top: -5mm; right: 0; }
             body:not(.duas-vias) .page.via-2 { display: none; }
         }
         body:not(.duas-vias) .page.via-2 { display: none; }
@@ -94,7 +104,7 @@
                 <td class="label">
                     Identificação do aluno<br><br>
                     Nº de inscrição:<br>
-                    <span style="font-size: 18px;">{{ $student->numero_inscricao }}</span>
+                    <span style="font-size: 17px;">{{ $student->numero_inscricao }}</span>
                 </td>
                 <td>
                     <div class="line">Nome do aluno: <span class="fill">{{ $student->nome }}</span></div>
@@ -127,7 +137,7 @@
                             <b>{{ $n + 1 }}.</b> {{ mb_strtoupper($course->nome) }}@if (!$loop->last) &nbsp; @endif
                         @endforeach
                     </div>
-                    <div class="line" style="justify-content: center; margin-top: 6px;">
+                    <div class="line" style="justify-content: center; margin-top: 4px;">
                         (<span class="chk">{{ $opcao !== false ? $opcao + 1 : '' }}</span>) OPÇÃO DE CURSO
                         — <b>{{ mb_strtoupper(optional($student->course)->nome) }}</b>
                     </div>
@@ -142,7 +152,7 @@
             normas do edital de adesão da EEEP DR. JOSÉ ALVES DA SILVEIRA e declaro que fiz a escolha do Curso Técnico de
             Nível Médio de acordo com a opção do(a) aluno(a).
         </div>
-        <div style="text-align: right; margin-top: 6px;">Quixeramobim, {{ $dataInscricao }}.</div>
+        <div style="text-align: right; margin-top: 4px;">Quixeramobim, {{ $dataInscricao }}.</div>
         <div class="sign">Assinatura do(a) responsável pelo aluno</div>
 
         <h3>ENTREGA DE DOCUMENTOS E OBSERVAÇÕES</h3>
@@ -184,6 +194,52 @@
         <div class="sign">
             <b>({{ optional($student->inscritoPor)->name }})</b><br>
             Ass. do funcionário responsável pela inscrição
+        </div>
+
+        <hr class="recibo-sep">
+
+        <div class="recibo-header">
+            <b>EEEP DR. JOSÉ ALVES DA SILVEIRA – Fone/Fax: (88) 3441-3170</b><br>
+            <b>RECIBO DE ENTREGA DE DOCUMENTOS</b>
+        </div>
+
+        <div class="recibo-dados">
+            <div class="line">
+                <b>NOME DO ALUNO(A):</b> <span class="fill">{{ $student->nome }}</span>
+                <b>MÉDIA:</b> <span class="fill sm">{{ $nota($student->media_final) }}</span>
+            </div>
+            <div class="line">
+                <b>OPÇÃO DE CURSO</b> (<span class="fill">{{ optional($student->course)->nome }}</span>)
+            </div>
+        </div>
+
+        <div class="recibo-info">
+            <p><b>DIVULGAÇÃO DOS RESULTADOS:</b> Escola, emissoras de rádio, site da CREDE 12, INSTAGRAM</p>
+            <p><b>DATA DO RESULTADO PRELIMINAR:</b> <span class="hl">14/12/2026</span> &rarr; <b>DATA DO RESULTADO:</b> <span class="hl">21/12/2026</span></p>
+            <p><b>Matrícula dos Classificados – OBS:</b> Comparecer o <b>aluno</b> acompanhado do <b>Responsável</b> para participar de Seminário de Introdução ao Curso, entrevista com orientações sobre as normas e funcionamento da Escola, conforme calendário a seguir:</p>
+            <ul>
+                <li><b>04 de janeiro de 2027 – 07:30 às 11:30</b> – Curso Téc. em Administração</li>
+                <li><b>04 de janeiro de 2027 – 12:30 às 16:30</b> – Curso Téc. em Edificações</li>
+                <li><b>05 de janeiro de 2027 – 07:30 às 11:30</b> – Curso Téc. em Enfermagem</li>
+                <li><b>06 de janeiro de 2027 – 07:30 às 11:30</b> – Curso Téc. em Inteligência Artificial</li>
+                <li><b>07 de janeiro de 2027 – 07:30 às 11:30</b> – Curso Téc. em Manutenção Automotiva</li>
+            </ul>
+            <p><b>OBS:</b> Será entregue uma senha na entrada e as matrículas ocorrerão por ordem de chegada.</p>
+            <p><b>DOCUMENTAÇÃO NECESSÁRIA PARA A MATRÍCULA:</b></p>
+            <ul>
+                <li>a) Histórico Escolar (se já concluiu) ou declaração de aprovação expedida pela escola de origem;</li>
+                <li>b) <b>02</b> fotografias recentes e iguais;</li>
+                <li>c) Cópia de RG, CPF, Título de Eleitor, Bolsa Família e cartão do SUS (se tiver);</li>
+                <li>d) <b>01</b> (uma) pasta escolar;</li>
+                <li>e) Número do NIS do (a) aluno(a).</li>
+                <li>f) Cartão de vacinação do (a) aluno (a) com até 18 anos de idade.</li>
+            </ul>
+            <p><b>OBS:</b> Encerrada a matrícula dos classificados, havendo desistência os classificáveis serão contactados por telefone.</p>
+        </div>
+
+        <div class="sign">
+            <b>({{ optional($student->inscritoPor)->name }})</b><br>
+            Ass. do Funcionário Responsável pela inscrição
         </div>
     </div>
     @endforeach
