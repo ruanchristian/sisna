@@ -13,6 +13,7 @@ use Illuminate\Support\Collection;
 class VacancyAllocator {
 
     private const PUBLIC_ORIGINS = [
+        'PCD',
         'PUBLICA-AMPLA',
         'PUBLICA-PROX-EEEP',
     ];
@@ -99,7 +100,6 @@ class VacancyAllocator {
             'PRIVATE-AMPLA' => $ranked->filter(fn ($c) => in_array((string) $c->origem, [
                 'PRIVATE-AMPLA',
                 'PRIVATE-PROX-EEEP',
-                'PCD',
             ], true)),
             default => $ranked->where('origem', $origem),
         };
