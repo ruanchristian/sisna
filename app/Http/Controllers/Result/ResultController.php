@@ -133,7 +133,7 @@ class ResultController extends Controller {
                 'student_id' => $student->id,
                 'process_id' => $processo_id,
                 'is_classified' => 1,
-                'origin' => $student->origem,
+                'origin' => (string) ($student->getAttribute('categoria_aprovacao') ?? $student->origem),
                 'course_id' => $student->curso_id,
             ])->values()->all();
 

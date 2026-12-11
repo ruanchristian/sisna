@@ -47,6 +47,7 @@ class VacancyAllocator {
             $selected = $this->poolForCategory($ranked, $origem)
                 ->diff($aprov)
                 ->take(max(0, $qtd));
+            $this->markSelectedBy($selected, $origem);
             $aprov = $aprov->merge($selected);
             $sobra[$origem] = $qtd - $selected->count();
         }
@@ -64,6 +65,8 @@ class VacancyAllocator {
                 };
 
                 $extra = $pool->diff($aprov)->take($k);
+                $categoriaAprovacao = $this->approvalCategory($origem, $destino);
+                $this->markSelectedBy($extra, $categoriaAprovacao);
                 $aprov = $aprov->merge($extra);
                 $k -= $extra->count();
             }
@@ -91,7 +94,7 @@ class VacancyAllocator {
 
     private function poolForCategory(Collection $ranked, string $origem): Collection {
         return match ($origem) {
-            // PCD e cota regional não selecionados continuam concorrendo na ampla
+            // PCD e cota regional não selecionados continuam concorrendo na ampla concorrência
             'PUBLICA-AMPLA' => $ranked->filter(fn ($c) => in_array((string) $c->origem, [
                 'PUBLICA-AMPLA',
                 'PUBLICA-PROX-EEEP',
@@ -103,5 +106,22 @@ class VacancyAllocator {
             ], true)),
             default => $ranked->where('origem', $origem),
         };
+        
+    }
+
+    private function markSelectedBy(Collection $students, string $categoria): void {
+        $students->each(fn ($student) => $student->setAttribute('categoria_aprovacao', $categoria));
+    }
+
+    private function approvalCategory(string $origem, string $destino): string {
+        if ($destino === RedistributionGraph::PUBLICA_GERAL) return 'PUBLICA-AMPLA';
+ 
+        if ($destino === RedistributionGraph::GERAL) {
+            return str_starts_with($origem, 'PUBLICA') || $origem === 'PCD'
+                ? 'PUBLICA-AMPLA'
+                : 'PRIVATE-AMPLA';
+        }
+
+        return $destino;
     }
 }
