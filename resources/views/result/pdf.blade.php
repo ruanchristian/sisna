@@ -4,19 +4,48 @@
     <meta charset="UTF-8">
     <title>Resultados {{ $ano }}</title>
     <style>
-        body { font-family: Arial, Helvetica, sans-serif; font-size: 15px; }
-        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
-        th, td { border: 1px solid #000; padding: 2px; text-align: center;  }
+        @page { margin: 10mm 8mm 8mm; }
+
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+        th, td { border: 1px solid #000; padding: 1.5px; text-align: center; line-height: 1.15; }
         th { background-color: #b3b3b3; }
 
         .tabela-wrapper { 
             page-break-before: always;
-            page-break-inside: avoid; 
+            page-break-inside: auto;
             margin-bottom: 2rem; 
         }
 
         .tabela-wrapper:first-of-type {
             page-break-before: auto;
+        }
+
+        .tabela-wrapper table {
+            page-break-inside: auto;
+        }
+
+        .tabela-wrapper tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        .assinatura-bloco {
+            page-break-inside: avoid;
+            page-break-before: avoid;
+            break-inside: avoid-page;
+            margin-top: 0.05rem;
+            font-size: 12px;
+            line-height: 1.1;
+        }
+
+        .assinatura-bloco p {
+            margin: 0;
+        }
+
+        .assinatura-img {
+            width: 120px;
+            max-height: 36px;
         }
     </style>
 </head>

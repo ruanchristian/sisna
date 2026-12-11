@@ -5,8 +5,8 @@
             <tr>
                 <td colspan="{{ $flag ? '5' : '6' }}" align="center">
                     <p style="text-transform: uppercase; margin: 0;">
-                        <strong><u style="font-size: 20px;">RESULTADO {{ $res }}</u></strong><br>
-                        <img width="80" src="{{ public_path('img/eeepjas-icon.png') }}" alt="Brasão da Escola"><br>
+                        <strong><u style="font-size: 17px;">RESULTADO {{ $res }}</u></strong><br>
+                        <img width="68" src="{{ public_path('img/eeepjas-icon.png') }}" alt="Brasão da Escola"><br>
                         EEEP DR. JOSÉ ALVES DA SILVEIRA<br>
                         EDITAL {{ $edital }} - SELEÇÃO DE NOVOS ALUNOS {{ $ano }} - 
                         <strong>Escola {{ $type }}</strong><br>
@@ -68,13 +68,13 @@
         </tbody>
     </table>
 
-    <div style="margin-top: 0.15rem;">
+    <div class="assinatura-bloco" style="margin-top: 0;">
         <p style="text-align: right; margin: 0;">
             Quixeramobim/CE, {{ $day }} de {{ ucfirst($month) }} de {{ $year }}
         </p>
 
-        <div style="text-align: center; margin-top: 0.13rem;">
-            <img width="150px" src="{{ public_path('img/assinatura-att.png') }}" alt="Assinatura da diretora escolar Irecê Fernandes">
+        <div style="text-align: center; margin-top: 0.06rem;">
+            <img class="assinatura-img" src="{{ public_path('img/assinatura-att.png') }}" alt="Assinatura da diretora escolar Irecê Fernandes">
         </div>
     </div>
 </div>
