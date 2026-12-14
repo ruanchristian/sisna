@@ -14,7 +14,12 @@
                         <u><b>RESULTADO PRELIMINAR</b></u><br>
                         <img  width="75rem;" src="{{ asset('img/eeepjas-icon.png') }}" alt="Logo"><br>
                         EEEP DR. JOSÉ ALVES DA SILVEIRA<br>
-                        EDITAL 01/2023 - SELEÇÃO DE NOVOS ALUNOS {{ $ano }} - <b>Escola {{ $type }}</b><br>
+                        EDITAL 01/2023 - SELEÇÃO DE NOVOS ALUNOS {{ $ano }}
+                        @if ($origin !== 'PCD')
+                            <strong>Rede {{ $type }}</strong><br>
+                        @else
+                            <br>
+                        @endif
                         {{ $flag ? 'CLASSIFICADOS' : 'CLASSIFICÁVEIS' }} DO <b>CURSO TÉCNICO EM {{ $cursoNome }}<b><br>
                         @if($flag)     
                          @switch($origin)

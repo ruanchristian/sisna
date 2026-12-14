@@ -9,7 +9,11 @@
                         <img width="68" src="{{ public_path('img/eeepjas-icon.png') }}" alt="Brasão da Escola"><br>
                         EEEP DR. JOSÉ ALVES DA SILVEIRA<br>
                         EDITAL {{ $edital }} - SELEÇÃO DE NOVOS ALUNOS {{ $ano }} - 
-                        <strong>Escola {{ $type }}</strong><br>
+                        @if ($origin !== 'PCD')
+                            <strong>Rede {{ $type }}</strong><br>
+                        @else
+                            <br>
+                        @endif
                         <b>{{ $flag ? 'CLASSIFICADOS' : 'CLASSIFICÁVEIS' }}</b> DO <strong>CURSO TÉCNICO EM {{ strtoupper($cursoNome) }}</strong><br>
                         @if($flag)
                             @switch($origin)

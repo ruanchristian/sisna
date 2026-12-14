@@ -59,7 +59,7 @@
                 'cursoNome' => $curso->nome,
                 'alunos' => $classificados[$curso->id][$categoria],
                 'origin' => $categoria,
-                'type' => str_contains($categoria, 'PRIVATE') ? 'Particular' : 'Pública',
+                'type' => str_contains($categoria, 'PRIVATE') ? 'Privada' : 'Pública',
                 'flag' => true,
             ])
         @endif

@@ -78,7 +78,7 @@
                                             'cursoNome' => $curso,
                                             'alunos' => $alunos,
                                             'origin' => $origin,
-                                            'type' => 'Particular',
+                                            'type' => 'Privada',
                                             'flag' => true,
                                         ])
                                     @endforeach
@@ -89,7 +89,7 @@
                                         'ano' => $ano,
                                         'cursoNome' => $curso,
                                         'alunos' => $alunos,
-                                        'type' => 'Particular',
+                                        'type' => 'Privada',
                                         'flag' => false,
                                     ])
                                 @endforeach
