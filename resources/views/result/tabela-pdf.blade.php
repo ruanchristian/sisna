@@ -13,7 +13,7 @@
                             - <strong> Rede {{ $type }}</strong><br>
                         @else
                             <br>
-                        @endifx'
+                        @endif
                         <b>{{ $flag ? 'CLASSIFICADOS' : 'CLASSIFICÁVEIS' }}</b> DO <strong>CURSO TÉCNICO EM {{ strtoupper($cursoNome) }}</strong><br>
                         @if($flag)
                             @switch($origin)
