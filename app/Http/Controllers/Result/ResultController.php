@@ -67,12 +67,24 @@ class ResultController extends Controller {
 
         // CLASSIFICÁVEIS — PÚBLICA
         $publicaClassificaveis = $r->where('is_classified', 0)
-            ->filter(fn($aluno) => in_array($aluno->origin, self::PUBLIC_ORIGINS, true))
+            ->filter(function ($aluno) {
+                if ($aluno->origin === 'PCD') {
+                    return $aluno->student && $aluno->student->isEscolaPublica();
+                }
+
+                return in_array($aluno->origin, self::PUBLIC_ORIGINS, true);
+            })
             ->groupBy('course_id');
 
         // CLASSIFICÁVEIS — PARTICULAR
         $particularClassificaveis = $r->where('is_classified', 0)
-            ->filter(fn($aluno) => in_array($aluno->origin, self::PRIVATE_ORIGINS, true))
+            ->filter(function ($aluno) {
+                if ($aluno->origin === 'PCD') {
+                    return $aluno->student && !$aluno->student->isEscolaPublica();
+                }
+
+                return in_array($aluno->origin, self::PRIVATE_ORIGINS, true);
+            })
             ->groupBy('course_id');
 
         $token = Str::uuid()->toString();
