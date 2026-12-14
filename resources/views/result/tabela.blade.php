@@ -16,7 +16,7 @@
                         EEEP DR. JOSÉ ALVES DA SILVEIRA<br>
                         EDITAL 01/2023 - SELEÇÃO DE NOVOS ALUNOS {{ $ano }}
                         @if ($origin !== 'PCD')
-                            <strong>Rede {{ $type }}</strong><br>
+                            - <strong> Rede {{ $type }}</strong><br>
                         @else
                             <br>
                         @endif
