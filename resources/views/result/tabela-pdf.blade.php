@@ -77,8 +77,8 @@
             Quixeramobim/CE, {{ $day }} de {{ ucfirst($month) }} de {{ $year }}
         </p>
 
-        {{-- <div style="text-align: center; margin-top: 0.06rem;">
+        <div style="text-align: center; margin-top: 0.06rem;">
             <img class="assinatura-img" src="{{ public_path('img/assinatura-att.png') }}" alt="Assinatura da diretora escolar Irecê Fernandes">
-        </div> --}}
+        </div>
     </div>
 </div>
