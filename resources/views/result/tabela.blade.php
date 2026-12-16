@@ -80,7 +80,7 @@
         </tbody>
     </table><br>
     <label style="float: right;">Quixeramobim/CE, {{ $dia.' de '.$mes.' de '.date('Y') }}</label>
-    {{-- <img style="margin-left: 11.5rem; margin-top:-5.425rem;" width="360rem" src="{{ asset('img/assinatura.png') }}" alt="Assinatura da diretora escolar Irecê Fernandes"> --}}
+    <img style="margin-left: 11.5rem; margin-top:-5.425rem;" width="360rem" src="{{ asset('img/assinatura.png') }}" alt="Assinatura da diretora escolar Irecê Fernandes">
 </div>
 {{-- <x-adminlte-button 
 class="print" id="res_#{{ $cursoNome.$origin.$type.$flag }}" 
